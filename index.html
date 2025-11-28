@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éducation des enfants</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .emoji-option {
+      font-size: 48px;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: transform 0.2s;
+    }
+    .emoji-option:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h2>Welcome to your World <br>Play, Learn <br> With me</h2>
+    </div>
+    <div class="header-buttons">
+      <button id="connectBtn">Connect</button>
+      <button id="lessonsBtn">Lessons</button>
+      <button id="aboutBtn">About me</button>
+    </div>
+  </header>
+
+  <!-- Cards -->
+  <div class="cards" id="cardsSection">
+    <div class="card">
+      <img src="https://media.istockphoto.com/id/1402200718/vector/little-kid-throw-metal-waste-to-recycle-bin.jpg?s=612x612&w=0&k=20&c=QpQz6Eym7xHGObPz0zQeLynhFTzw54a7c8ZxaK-k8c0=" alt="" >
+      <h3>Throwing Trash</h3>
+      <ul>
+        <li>Always put your trash in the right bin</li>
+        <li>Help the planet by recycling plastic, paper, cans</li>
+        <li>Keep your school and home clean</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/premium-vector/happy-cute-kid-boy-eating-healthy-food-cartoon-vector_1323048-7530.jpg" alt="">
+      <h3>Eat Healthy Foods</h3>
+      <ul>
+        <li>Eat fruits and vegetables</li>
+        <li>Drink water instead of soda</li>
+        <li>Choose fresh and natural foods</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <img src="https://www.shutterstock.com/shutterstock/photos/2163756993/display_1500/stock-vector-asian-children-practise-personal-hygiene-kids-brush-their-teeth-wash-their-hands-wash-take-a-2163756993.jpg" alt="">
+      <h3>Personal Hygiene</h3>
+      <ul>
+        <li>Wash hands often</li>
+        <li>Brush your teeth twice a day</li>
+        <li>Take a shower regularly</li>
+        <li>Keep your nails and clothes clean</li>
+      </ul>
+    </div>
+
+    <div class="card" id="readCard">
+      <img src="https://png.pngtree.com/png-clipart/20250531/original/pngtree-happy-kids-reading-book-cartoon-illustration-children-s-literature-png-image_21101198.png" alt="">
+      <h3>Read Books</h3>
+      <ul>
+        <li>Improve imagination</li>
+        <li>Discover new stories</li>
+        <li>Develop your thinking skills</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Contact Box -->
+  <div id="contactBox">
+    <div class="form-container">
+      <h3>Contact me</h3>
+      <label for="username">Your name*:</label>
+      <input type="text" id="username">
+      <label for="email">Your email*:</label>
+      <input type="email" id="email">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- About Box -->
+  <div id="aboutBox">
+    <div class="about-big-card">
+      <img src="m.png" alt="About Image" class="about-img">
+      <h2>About Me</h2>
+      <p>Welcome to this fun learning world! Here you can play, learn, and discover new things every day.</p>
+      <p>Our mission is to help children develop good habits, creativity, and knowledge in a playful way.</p>
+      <button id="closeAbout">Let's Go</button>
+    </div>
+  </div>
+
+  <!-- Game Box -->
+  <div id="gameBox">
+    <div class="game-content">
+      <h2 id="gameTitle">Game</h2>
+      <div id="gameArea"></div>
+      <p id="gameFeedback" style="font-size:18px;margin-top:12px;"></p>
+      <button id="closeGame">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== Contact Box =====
+    const connectBtn = document.getElementById("connectBtn");
+    const contactBox = document.getElementById("contactBox");
+    connectBtn.addEventListener("click", () => contactBox.style.display = "flex");
+    contactBox.addEventListener("click", e => {
+      if(e.target === contactBox) contactBox.style.display = "none";
+    });// ===== About Box =====
+    const aboutBtn = document.getElementById("aboutBtn");
+    const aboutBox = document.getElementById("aboutBox");
+    const closeAbout = document.getElementById("closeAbout");
+    aboutBtn.addEventListener("click", () => aboutBox.style.display = "flex");
+    closeAbout.addEventListener("click", () => aboutBox.style.display = "none");
+    aboutBox.addEventListener("click", e => {
+      if(e.target === aboutBox) aboutBox.style.display = "none";
+    });
+
+    // ===== Game Box =====
+    const gameBox = document.getElementById("gameBox");
+    const gameTitle = document.getElementById("gameTitle");
+    const gameArea = document.getElementById("gameArea");
+    const gameFeedback = document.getElementById("gameFeedback");
+    const closeGame = document.getElementById("closeGame");
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach((card, index) => {
+      if(card.id === "readCard") {
+        card.addEventListener("click", () => {
+          window.open("https://www.storyplayr.com/bibliotheque/age/grands", "_blank");
+        });
+        return;
+      }
+
+      card.style.cursor = "pointer";
+      card.addEventListener("click", () => {
+        gameBox.style.display = "flex";
+        gameFeedback.innerText = "";
+
+        if(index === 0) startTrashGame();
+        else if(index === 1) startFoodGame();
+        else if(index === 2) startHygieneGame();
+      });
+    });
+
+    closeGame.addEventListener("click", () => {
+      gameBox.style.display = "none";
+      gameArea.innerHTML = "";
+      gameFeedback.innerText = "";
+    });
+    gameBox.addEventListener("click", e => {
+      if(e.target === gameBox) {
+        gameBox.style.display = "none";
+        gameArea.innerHTML = "";
+        gameFeedback.innerText = "";
+      }
+    });
+
+    function setFeedback(message, correct=true) {
+      gameFeedback.innerText = message;
+      gameFeedback.style.color = correct ? "green" : "red";
+    }
+
+    function startTrashGame() {
+  gameTitle.innerText = "Trash Sorting Game";
+  gameArea.innerHTML = "";
+  gameFeedback.innerText = "";
+
+  const game = {
+    title: "Recycle / Trash",
+    bins: [
+      {id: "binRecycle", color: "#4CAF50", label: "Recycle", img: "https://thumbs.dreamstime.com/b/kids-activities-vector-ecology-theme-illustration-boy-gathering-garbage-plastic-waste-recycling-kid-picking-up-bottles-144366905.jpg"},
+      {id: "binTrash", color: "#FF6347", label: "Trash", img: "https://media.istockphoto.com/id/450995915/fr/vectoriel/dessin-de-poubelle.jpg?s=1024x1024&w=is&k=20&c=S6-8vlqKhLjSDEBbMSIHC2mP848aWOj7i0pRuk1znV0="}
+    ],
+    items: [
+      {src:"https://previews.123rf.com/images/chudtsankov/chudtsankov1606/chudtsankov160600198/58231603-cartoon-illustation-of-a-water-plastic-bottle-mascot-character-holding-up-a-recycle-sign.jpg", bin:"binRecycle"},
+      {src:"https://img.freepik.com/vecteurs-libre/illustration-dessin-anime-dessinee-main_23-2151352369.jpg?semt=ais_hybrid&w=740&q=80", bin:"binRecycle"},
+      {src:"https://thumbs.dreamstime.com/z/peau-de-banane-avec-l-illustration-triste-vecteur-visage-la-grimace-bananes-d-yeux-vieille-fruits-mignon-conception-plate-ic%C3%B4ne-205600733.jpg", bin:"binTrash"},
+      {src:"https://media.istockphoto.com/id/1284568729/vector/cartoon-apple-core.jpg?s=612x612&w=0&k=20&c=aAR638LS2ur3hGBmPUUQ1Y--OqO87L_iwnvDMQO8eG4=", bin:"binTrash"}
+    ]
+  };
+
+  gameTitle.innerText = game.title;
+  gameArea.innerHTML = `
+    <div style="display:flex;justify-content:space-around;margin-top:20px;">
+      ${game.bins.map(b => `
+        <div id="${b.id}" style="width:120px;height:140px;background:${b.color};border-radius:10px;text-align:center;padding-top:10px;">
+          <strong>${b.label}</strong><br>
+          <img src="${b.img}" width="60" alt="${b.label}">
+        </div>
+      `).join('')}
+    </div>
+    <div id="itemsArea" style="display:flex;justify-content:center;gap:15px;margin-top:20px;">
+      ${game.items.map((i,index) => `<img src="${i.src}" class="draggable" draggable="true" data-bin="${i.bin}" data-index="${index}" width="80">`).join('')}
+    </div>
+  `;
+
+  const draggables = document.querySelectorAll(".draggable");
+  const binsDOM = game.bins.map(b => document.getElementById(b.id));
+
+  draggables.forEach(item => {
+    item.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", item.dataset.index);
+      item.classList.add("dragging");
+    });
+    item.addEventListener("dragend", () => item.classList.remove("dragging"));
+  });
+
+  binsDOM.forEach(bin => {
+    bin.addEventListener("dragover", e => e.preventDefault());
+    bin.addEventListener("drop", e => {
+      const index = e.dataTransfer.getData("text/plain");
+      const draggedItem = document.querySelector(`.draggable[data-index='${index}']`);
+      if(!draggedItem) return;
+
+      if(draggedItem.dataset.bin === bin.id){
+        setFeedback("Correct! 🎉", true);
+        draggedItem.remove();
+
+        const remaining = document.querySelectorAll("#itemsArea .draggable");
+        if(remaining.length === 0){
+          setFeedback("Great Job, Game Finished! 🏆", true);
+        }
+      } else {
+        setFeedback("Oops! ❌ Try again", false);
+      }
+    });
+  });
+}
+
+/*/rr/*/
+let level = 1; // niveau initial
+let correctChoices = 0;
+const maxCorrectPerLevel = 2;
+
+// démarrer le jeu
+function startFoodGame() {
+  // s'assurer que level est valide
+  if (level > 2) level = 1;
+
+  gameTitle.innerText = `Healthy Food Game - Level ${level}`;
+  correctChoices = 0;
+
+  const levels = {
+    1: [
+      {emoji: '🍎', healthy: true},
+      {emoji: '🍔', healthy: false},
+      {emoji: '🥦', healthy: true},
+      {emoji: '🍟', healthy: false}
+    ],
+    2: [
+      {emoji: '🍌', healthy: true},
+      {emoji: '🍩', healthy: false},
+      {emoji: '🥕', healthy: true},
+      {emoji: '🌭', healthy: false}
+    ]
+  };
+
+  const options = levels[level];
+  let html = `<p>Choose the healthy foods! (Pick 2)</p>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:12px">`;
+
+  options.forEach(item => {
+    html += `<span class="emoji-option" onclick="checkChoice(${item.healthy}, this)">${item.emoji}</span>`;
+  });
+
+  html += `</div>`;
+  gameArea.innerHTML = html;
+}
+
+// vérifier le choix de l'utilisateur
+function checkChoice(isHealthy, element) {
+  element.style.opacity = 0.5;
+  element.style.pointerEvents = "none";
+
+  if (isHealthy) correctChoices++;
+
+  if (correctChoices === maxCorrectPerLevel) {
+    setTimeout(() => {
+      if (level === 1) {
+        level = 2;
+        startFoodGame();
+      } else {
+        gameArea.innerHTML = `
+          <p>Congratulations! Game finished 🎉</p>
+          <button onclick="playAgain()">Play Again</button>
+        `;
+        gameTitle.innerText = "Healthy Food Game";
+      }
+    }, 500);
+  }
+}
+
+// recommencer le jeu
+function playAgain() {
+  level = 1; // réinitialiser le niveau
+  startFoodGame();
+}
+
+function checkChoice(isHealthy, element) {
+  if (isHealthy) {
+    setFeedback('Good! 🎉');
+    correctChoices++;
+    element.style.opacity = 0.5; // pour montrer que l’option est déjà choisie
+    element.onclick = null; // désactive le clic sur cette option
+    if (correctChoices === 2) { // a choisi les 2 corrects
+      level++;
+      if(level > 2){
+        gameTitle.innerText = "You won all levels! 🏆";
+        gameArea.innerHTML = `<p>Congratulations! You completed the game.</p>`;
+      } else {
+        startFoodGame(); // passe au niveau suivant
+      }
+    }
+  } else {
+    setFeedback('Bad ❌ Try again!');
+    element.style.opacity = 0.5;
+    element.onclick = null;
+  }
+}
+
+
+
+// Fonction de feedback et passage au niveau suivant
+function setFeedback(message, correct = true) {
+  gameFeedback.innerText = message;
+
+  if (correct) {
+    if (currentLevel === 1) {
+      currentLevel++;
+      setTimeout(startBodyCleanGame, 1000); // Passe au niveau 2 après 1s
+    } else {
+      gameFeedback.innerText = "You completed all levels! 🎉";
+      currentLevel = 1; // Reset pour rejouer
+    }
+  }
+}
+
+
+let currentLevel = 1;
+let score = 0;
+let gameInterval; // On garde l'interval global pour pouvoir le stopper
+
+function startHygieneGame() {
+  currentLevel = 1;
+  gameTitle.innerText = "Hygiene Quiz";
+  gameArea.innerHTML = `
+    <p>How many times a day should you brush?</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+      <span class="emoji-option" onclick="nextLevel(true)">3️⃣</span>
+      <span class="emoji-option" onclick="nextLevel(false)">1️⃣</span>
+    </div>
+    <p id="feedback" style="margin-top:12px"></p>
+  `;
+}
+
+function startCatchCleanGame() {
+  currentLevel = 2;
+  score = 0;
+  gameTitle.innerText = "Catch the Clean Items!";
+  gameArea.innerHTML = `
+    <p>Click on the clean items and avoid the dirty ones!</p>
+    <div id="gameBoard" style="position:relative;width:300px;height:300px;border:2px solid #000;margin:auto;overflow:hidden;"></div>
+    <p id="feedback2" style="margin-top:12px">Score: 0</p>
+  `;
+
+  const board = document.getElementById("gameBoard");
+  const feedback = document.getElementById("feedback2");
+
+  const items = [
+    {emoji: "🛁 ", type: "clean"}, // 
+    {emoji: "🚿", type: "clean"}, // Brosse à dents
+    {emoji: "🧽", type: "clean"}, // Éponge
+    {emoji: "🦠", type: "dirty"}, // Bactéries / sale
+    {emoji: "🗑️", type: "dirty"}  // Déchet
+  ];
+
+  function createItem() {
+    const item = items[Math.floor(Math.random() * items.length)];
+    const div = document.createElement("div");
+    div.innerText = item.emoji;
+    div.style.position = "absolute";
+    div.style.left = Math.random() * 260 + "px";
+    div.style.top = "-30px";
+    div.style.fontSize = "30px";
+    div.style.cursor = "pointer";
+
+    div.addEventListener("click", (e) => {
+      e.stopPropagation(); // Empêche l’effet du parent
+      if (item.type === "clean") {
+        score++;
+        feedback.innerText = `Score: ${score}`;
+      } else {
+        feedback.innerText = "Oops! That's dirty ❌";
+      }
+      div.remove(); // Supprime l’élément après clic
+
+      if (score >= 5) {
+        clearInterval(gameInterval);
+        setTimeout(() => {
+          feedback.innerText = "You completed all levels! 🎉";
+          startHygieneGame();
+        }, 500);
+      }
+    });
+
+    board.appendChild(div);
+
+    // Faire tomber l'objet
+    let top = -30;
+    const fallInterval = setInterval(() => {
+      top += 2;
+      if (top > 300) {
+        div.remove();
+        clearInterval(fallInterval);
+      } else {
+        div.style.top = top + "px";
+      }
+    }, 20);
+  }
+
+  // Supprime l’ancien interval si existant
+  if (gameInterval) clearInterval(gameInterval);
+
+  gameInterval = setInterval(createItem, 1000);
+}
+
+function nextLevel(correct) {
+  const feedback = document.getElementById("feedback");
+  if (correct) {
+    feedback.innerText = "Correct 😁";
+    setTimeout(startCatchCleanGame, 1000);
+  } else {
+    feedback.innerText = "Wrong ❌";
+  }
+}
+
+// Démarrage du jeu
+startHygieneGame();
+
+
+
+    
+    window.setFeedback = setFeedback;
+    const lessonsBtn = document.getElementById("lessonsBtn");
+const cardsSection = document.getElementById("cardsSection");
+
+lessonsBtn.addEventListener("click", () => {
+  cardsSection.scrollIntoView({ behavior: "smooth" });
+});
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins",sans-serif;
+}
+
+
+body {
+    background: linear-gradient(rgba(255,192,203,0.5), rgba(255,182,193,0.5)),
+                url('11.gif') center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    text-align: center;
+}
+
+
+
+
+
+h2 {
+    font-size: 30px;
+    text-align: center;
+    text-decoration: uppercase;
+    color: oklab(30.786% -0.01203 -0.20586)
+}
+
+/* ---------- HEADER ---------- */
+
+header {
+    /* height: 120px; */ /* supprimer */
+    min-height: 120px; /* facultatif */
+    position: relative;
+    text-align: center;
+    padding-bottom: 40px; /* espace interne en bas pour séparer les boutons des cartes */
+}
+
+
+header h2 {
+  float: none;
+    margin-top: 30px;
+    font-family: 'Fredoka One', cursive;
+  font-size: 45px;
+  color: #2c6fb2;
+}
+header h2:hover{
+    color: #2c6fb2;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin: 80px auto 100px; /* ajouté espace au-dessus */
+    width: 90%;
+    
+}
+
+.card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    color: black;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.card:active {
+    transform: scale(0.95);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    background: hsl(192, 100%, 65%);
+}
+h3 {
+    color: oklab(30.786% -0.01203 -0.20586);
+    margin-bottom: 10px;
+}
+ul li{
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #000;
+}
+/* ===== صندوق الاتصال ===== */
+#contactBox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none; /* مخفي */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.form-container {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.form-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #aaa;
+}
+
+.form-container button {
+    width: 100px;
+    padding: 10px;
+    background: #4db5ff;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.form-container label {
+    display: block;
+    text-align: left;
+    width: 90%;
+    margin: 10px auto 5px;
+    font-weight: bold;
+    color: #333;
+}
+.form-container button {
+    width: 120px;
+    padding: 12px;
+    background: linear-gradient(135deg, #4da9ff, #1d7be6);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+
+.form-container button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* عند الضغط */
+.form-container button:active {
+    transform: scale(0.95);
+}
+.form-container {
+    background: #d7efff; /* أزرق فاتح لطيف */
+    padding: 30px;
+    width: 350px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+/* ===== الخلفية ===== */
+#aboutBox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* ===== البطاقة الكبيرة ===== */
+.about-big-card {
+    background: #d9efff; /* أزرق طفولي جميل */
+    width: 600px;
+    padding: 30px 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    animation: pop 0.3s ease;
+}
+
+/* ===== الصورة ===== */
+.about-img {
+    height: 200px;
+    width: 200px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* ===== العنوان ===== */
+.about-big-card h2 {
+    font-size: 32px;
+    color: #215e8b;
+    margin-bottom: 15px;
+    font-family: "Fredoka One", sans-serif;
+}
+
+/* ===== الفقرات ===== */
+.about-big-card p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #083b5a;
+    margin-bottom: 15px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ===== زر الإغلاق ===== */
+#closeAbout {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #4da9ff, #1d7be6);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+#closeAbout:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* ===== حركة الظهور ===== */
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+#newImageSection {
+  width: 100%;
+  text-align: center;
+  margin: 50px 0; /* space above and below */
+}
+
+#newImageSection img {
+  max-width: 90%;
+  height: auto;
+  border-radius: 20px; /* optional rounded corners */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+ /* حاوية الأزرار */
+.header-buttons {
+    margin-top: 90px; /* ↑ المسافة بين العنوان والأزرار */
+    margin-bottom: 80px; /* ↑ المسافة بين الأزرار والبطاقات */
+    display: flex;
+    justify-content: center;
+    gap: 25px; /* المسافة بين كل زر */
+    flex-wrap: wrap; /
+}
+
+/* تصميم الأزرار للأطفال */
+.header-buttons button {
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 35px; /* شكل مستدير لطيف */
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #51a5fe, #0e0ee2); /* ألوان مرحة */
+    color: white;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Fredoka One', cursive;
+}
+
+/* تأثير عند المرور بالفأرة */
+.header-buttons button:hover {
+    background: linear-gradient(135deg, #43f2e3, #25a0a0); /* عكس الألوان */
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+}
+
+/* تأثير عند الضغط */
+.header-buttons button:active {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+#gameBox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none; /* contrôlé par JS */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+.game-content {
+  background: white;
+  width: 360px;
+  padding: 22px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+#closeGame {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #ff5c8a;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* ===== STYLE POUR LES JEUX ===== */
+
+/* boîte de réponse */
+.result-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  display: none;
+  animation: pop 0.3s ease;
+}
+
+/* réponse correcte */
+.correct {
+  background: #c8f7e1;
+  color: #1e8f5a;
+  border: 2px solid #1e8f5a;
+}
+
+/* réponse fausse */
+.wrong {
+  background: #ffd6d6;
+  color: #a10000;
+  border: 2px solid #a10000;
+}
+
+/* boutons des jeux */
+.game-option {
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  background: #4da9ff;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.game-option:hover {
+  transform: scale(1.05);
+  background: #2d8cff;
+}
+
+#gameBox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+.game-content {
+  background: white;
+  width: 360px;
+  padding: 22px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+#closeGame {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: #ff5c8a;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.game-option {
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  background: #4da9ff;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+.game-option:hover {
+  transform: scale(1.05);
+  background: #2d8cff;
+}
+
+
+
